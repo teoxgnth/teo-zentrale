@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Verbunden – Teo Zentrale</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1 id="t">Konto verbunden</h1>
+<p class="mut" id="m">Kopiere den Code unten. Er ist nur wenige Minuten gültig.</p>
+<div class="box" id="code">–</div>
+<button id="copy" type="button">Code kopieren</button>
+<script>
+var p=new URLSearchParams(location.search),c=p.get('code'),e=p.get('error');
+if(e){document.getElementById('t').textContent='Nicht verbunden';document.getElementById('m').textContent='TikTok meldet: '+e+' '+(p.get('error_description')||'');}
+if(c){document.getElementById('code').textContent=c;}
+document.getElementById('copy').onclick=function(){if(c&&navigator.clipboard){navigator.clipboard.writeText(c);this.textContent='Kopiert';}};
+</script>
+</main></body></html>
